@@ -1,0 +1,25 @@
+@import 'tailwindcss';
+@plugin "daisyui";
+
+:root {
+  --btn-primary-bg: #3066ee;
+  --btn-primary-bg-hover: #2958cf;
+  --btn-primary-text: #ffffff;
+  --btn-primary-border: transparent;
+}
+
+.btn-app-primary {
+  background-color: var(--btn-primary-bg);
+  border-color: var(--btn-primary-border);
+  color: var(--btn-primary-text);
+}
+
+.btn-app-primary:hover {
+  background-color: var(--btn-primary-bg-hover);
+  border-color: var(--btn-primary-border);
+}
+
+.btn-app-primary:disabled,
+.btn-app-primary[disabled] {
+  opacity: 0.7;
+}

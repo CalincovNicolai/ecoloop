@@ -1,0 +1,136 @@
+openapi: 3.0.3
+info:
+  title: Ecoloop API
+  version: 0.1.0
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    RegisterRequest:
+      type: object
+      required: [email, password, organization_name, organization_type]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 8
+        organization_name:
+          type: string
+        organization_type:
+          type: string
+          enum: [Donor, NGO, Operator, Processor, Farmer]
+    RegisterResponse:
+      type: object
+      properties:
+        email:
+          type: string
+        organization_name:
+          type: string
+        organization_type:
+          type: string
+        role:
+          type: string
+          example: ORG_ADMIN
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+    LoginResponse:
+      type: object
+      properties:
+        token:
+          type: string
+    MeResponse:
+      type: object
+      properties:
+        sub:
+          type: string
+        role:
+          type: string
+        organization_name:
+          type: string
+        organization_type:
+          type: string
+        exp:
+          type: integer
+        iat:
+          type: integer
+paths:
+  /healthz:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: OK
+  /auth/register:
+    post:
+      summary: Register a new account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: Account created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegisterResponse'
+        '400':
+          description: Validation error
+        '409':
+          description: Email already exists
+  /auth/login:
+    post:
+      summary: Login and receive JWT
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Authenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '401':
+          description: Invalid credentials
+  /api/me:
+    get:
+      summary: Get authenticated user claims
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Current authenticated user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MeResponse'
+        '401':
+          description: Unauthorized
+  /api/protected/ping:
+    get:
+      summary: Protected endpoint test
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Authorized
+        '401':
+          description: Unauthorized
