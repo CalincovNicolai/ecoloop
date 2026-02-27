@@ -1,0 +1,180 @@
+<div
+  class="min-h-screen bg-[linear-gradient(120deg,#ecf3ff_0%,#f8f4ff_50%,#fff9ef_100%)] p-4 md:p-8"
+>
+  <div
+    class="mx-auto grid min-h-[92vh] w-full max-w-6xl overflow-hidden rounded-3xl border border-base-200 bg-base-100 shadow-2xl lg:grid-cols-[1.05fr_1fr]"
+  >
+    <section class="relative hidden bg-[#151b3b] p-10 text-white lg:flex lg:flex-col">
+      <div class="absolute -right-20 top-1/3 h-52 w-52 rounded-full bg-[#3f79ff]/35 blur-3xl"></div>
+      <div
+        class="absolute -left-10 bottom-10 h-48 w-48 rounded-full bg-[#33d19f]/25 blur-3xl"
+      ></div>
+
+      <app-ui-text
+        variant="label"
+        extraClass="font-semibold uppercase tracking-[0.2em] text-[#7ea6ff]"
+      >
+        EcoLoop Moldova
+      </app-ui-text>
+      <app-ui-text as="h1" variant="display" extraClass="mt-5 max-w-sm">
+        Trace every kilo from surplus to impact.
+      </app-ui-text>
+      <app-ui-text variant="body" extraClass="mt-4 max-w-md text-slate-300">
+        Donors, NGOs, and processors work in one chain-of-custody workflow with clear pickup
+        outcomes and measurable diversion.
+      </app-ui-text>
+
+      <div class="mt-auto grid gap-4">
+        <div class="rounded-2xl border border-white/15 bg-white/5 p-5 backdrop-blur">
+          <app-ui-text variant="label" extraClass="text-xs uppercase tracking-[0.12em] text-slate-300">
+            Pilot Goal
+          </app-ui-text>
+          <app-ui-text variant="metric" extraClass="mt-2 text-2xl">10,000+ kg diverted</app-ui-text>
+        </div>
+        <div class="rounded-2xl border border-white/15 bg-white/5 p-5 backdrop-blur">
+          <app-ui-text variant="label" extraClass="text-xs uppercase tracking-[0.12em] text-slate-300">
+            Core Flows
+          </app-ui-text>
+          <app-ui-text variant="title" extraClass="mt-2 font-normal">
+            Offer lifecycle, batch traceability, impact reporting
+          </app-ui-text>
+        </div>
+      </div>
+    </section>
+
+    <section class="flex items-center justify-center p-6 sm:p-10">
+      <div class="w-full max-w-md">
+        <div class="mb-6 flex items-center justify-between">
+          <div>
+            <app-ui-text variant="label" extraClass="text-neutral/70">Welcome to EcoLoop</app-ui-text>
+            <app-ui-text as="h2" variant="h1" extraClass="text-neutral">Account Access</app-ui-text>
+          </div>
+        </div>
+
+        <app-ui-tabs
+          [tabs]="authTabs"
+          [activeId]="authMode()"
+          appearance="box"
+          size="md"
+          [equalWidth]="true"
+          extraClass="mb-6 bg-base-200/70 p-1"
+          (tabChange)="onAuthTabChange($event)"
+        />
+
+        @if (message()) {
+          <div class="alert mb-4 alert-error text-sm">
+            <span>{{ message() }}</span>
+          </div>
+        }
+
+        @if (authMode() === 'register') {
+          <form class="space-y-4" [formGroup]="registerForm" (ngSubmit)="submitRegister()">
+            <label class="form-control">
+              <span class="label-text mb-1 text-sm font-medium">Email</span>
+              <input
+                class="input input-bordered h-11 w-full"
+                type="email"
+                formControlName="email"
+                placeholder="name@company.com"
+              />
+              @if (hasRegisterError('email')) {
+                <span class="label-text-alt mt-1 text-error">Enter a valid email address.</span>
+              }
+            </label>
+
+            <label class="form-control">
+              <span class="label-text mb-1 text-sm font-medium">Password</span>
+              <input
+                class="input input-bordered h-11 w-full"
+                type="password"
+                formControlName="password"
+                placeholder="Minimum 8 characters"
+              />
+              @if (hasRegisterError('password')) {
+                <span class="label-text-alt mt-1 text-error"
+                  >Password must contain at least 8 characters.</span
+                >
+              }
+            </label>
+
+            <label class="form-control">
+              <span class="label-text mb-1 text-sm font-medium">Organization Name</span>
+              <input
+                class="input input-bordered h-11 w-full"
+                type="text"
+                formControlName="organizationName"
+                placeholder="Green Fork Restaurant"
+              />
+              @if (hasRegisterError('organizationName')) {
+                <span class="label-text-alt mt-1 text-error">Organization name is required.</span>
+              }
+            </label>
+
+            <label class="form-control">
+              <span class="label-text mb-1 text-sm font-medium">Organization Type</span>
+              <select class="select select-bordered h-11 w-full" formControlName="organizationType">
+                @for (organizationType of organizationTypes; track organizationType) {
+                  <option [value]="organizationType">{{ organizationType }}</option>
+                }
+              </select>
+            </label>
+
+            <app-ui-button
+              variant="primary"
+              type="submit"
+              [loading]="submitting()"
+              [disabled]="submitting()"
+              [fullWidth]="true"
+              extraClass="mt-2 h-11"
+            >
+              Create Account
+            </app-ui-button>
+          </form>
+        }
+
+        @if (authMode() === 'login') {
+          <form class="space-y-4" [formGroup]="loginForm" (ngSubmit)="submitLogin()">
+            <label class="form-control">
+              <span class="label-text mb-1 text-sm font-medium">Email</span>
+              <input
+                class="input input-bordered h-11 w-full"
+                type="email"
+                formControlName="email"
+                placeholder="name@company.com"
+              />
+              @if (hasLoginError('email')) {
+                <span class="label-text-alt mt-1 text-error">Enter a valid email address.</span>
+              }
+            </label>
+
+            <label class="form-control">
+              <span class="label-text mb-1 text-sm font-medium">Password</span>
+              <input
+                class="input input-bordered h-11 w-full"
+                type="password"
+                formControlName="password"
+                placeholder="Your password"
+              />
+              @if (hasLoginError('password')) {
+                <span class="label-text-alt mt-1 text-error"
+                  >Password must contain at least 8 characters.</span
+                >
+              }
+            </label>
+
+            <app-ui-button
+              variant="primary"
+              type="submit"
+              [loading]="submitting()"
+              [disabled]="submitting()"
+              [fullWidth]="true"
+              extraClass="h-11"
+            >
+              Sign In
+            </app-ui-button>
+          </form>
+        }
+      </div>
+    </section>
+  </div>
+</div>

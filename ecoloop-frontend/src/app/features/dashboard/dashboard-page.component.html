@@ -1,0 +1,46 @@
+<div class="min-h-screen bg-base-200 p-4 sm:p-8">
+  <div class="mx-auto max-w-6xl">
+    <div class="navbar rounded-2xl border border-base-300 bg-base-100 px-5 shadow-sm">
+      <div class="flex-1">
+        <app-ui-text variant="title">EcoLoop Control Panel</app-ui-text>
+      </div>
+      <div class="flex-none gap-3">
+        <div class="badge badge-outline">{{ user?.role ?? 'ORG_ADMIN' }}</div>
+        <app-ui-button size="sm" (buttonClick)="signOut()">Sign out</app-ui-button>
+      </div>
+    </div>
+
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <article class="card bg-base-100 shadow-sm">
+        <div class="card-body">
+          <app-ui-text variant="muted">Organization</app-ui-text>
+          <app-ui-text variant="metric">{{ user?.organization_name }}</app-ui-text>
+        </div>
+      </article>
+      <article class="card bg-base-100 shadow-sm">
+        <div class="card-body">
+          <app-ui-text variant="muted">Type</app-ui-text>
+          <app-ui-text variant="metric">{{ user?.organization_type }}</app-ui-text>
+        </div>
+      </article>
+      <article class="card bg-base-100 shadow-sm">
+        <div class="card-body">
+          <app-ui-text variant="muted">Offer Flow</app-ui-text>
+          <app-ui-text variant="metric">posted -> reserved -> collected</app-ui-text>
+        </div>
+      </article>
+      <article class="card bg-base-100 shadow-sm">
+        <div class="card-body">
+          <app-ui-text variant="muted">Batch Flow</app-ui-text>
+          <app-ui-text variant="metric">logged -> picked_up -> processed</app-ui-text>
+        </div>
+      </article>
+    </div>
+
+    <div class="alert alert-info mt-6">
+      <span>
+        US-1 protection check: this route is guarded and only available with a token.
+      </span>
+    </div>
+  </div>
+</div>

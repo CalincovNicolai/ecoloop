@@ -6,14 +6,20 @@
 /e2e/test-output/
 /.angular/
 .angular/
+ecoloop-frontend/dist/
+ecoloop-frontend/.angular/
+ecoloop-frontend/coverage/
 
 # Node modules and dependency files
 /node_modules/
 /package-lock.json
 /yarn.lock
+ecoloop-frontend/node_modules/
 
 # Environment files
 /.env
+.env
+.env.*
 
 # Angular CLI and build artefacts
 /.angular-cli.json
@@ -26,3 +32,8 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+*.log
+.DS_Store
+.vscode/
+
+ecoloop-backend/postgres/postgres-data/
